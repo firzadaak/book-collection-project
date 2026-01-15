@@ -1,0 +1,42 @@
+<!-- main.ejs: Landing page
+  Expects locals:
+  - books: Array of { id, BookName, BookAuthor, BookImage }
+  - query: Object with { order?: 'asc'|'desc' }
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Collection</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <% const safeQuery = (typeof query !== 'undefined') ? query : {} %>
+  <h1>Book Reviews</h1>
+  
+  <div class="top-controls">
+  <a href="/add-book"><button class="create-btn">Add Book Review</button></a>
+    <form action="/" method="GET" class="order-form">
+      <select name="order" onchange="this.form.submit()" class="order-select">
+        <option value="asc" <%= safeQuery.order === 'asc' ? 'selected' : '' %>>Ascending (Title)</option>
+        <option value="desc" <%= safeQuery.order === 'desc' ? 'selected' : '' %>>Descending (Title)</option>
+      </select>
+    </form>
+  </div>
+  
+  <!-- Book List -->
+  <ul class="book-list">
+    <% books.forEach(book => { %>
+      <li class="book-item">
+        <% if (book.BookImage) { %>
+          <img src="<%= book.BookImage %>" alt="<%= book.BookName %> cover" style="object-fit:cover;">
+        <% } %>
+        <div>
+          <a href="/book/<%= book.id %>"><%= book.BookName %></a>
+          <div style="font-size: 12px; color:#555;">by <%= book.BookAuthor || 'Unknown Author' %></div>
+        </div>
+      </li>
+    <% }); %>
+  </ul>
+</body>
+</html>
